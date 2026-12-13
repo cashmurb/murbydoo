@@ -1,0 +1,248 @@
+.ph {
+  --ink: #17120d;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  font-family: "Kode Mono", ui-monospace, monospace;
+  color: #fff;
+  background: linear-gradient(165deg, #2b3440, #171c23 55%, #0e1116);
+  user-select: none;
+}
+
+/* drop a png in PhoneHome to use a picture instead */
+.ph-wall {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+}
+
+.ph-status {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px 4px;
+  font-size: 12px;
+  letter-spacing: .5px;
+}
+.ph-status .dots { display: flex; gap: 4px; align-items: center; }
+.ph-status .dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,.75); }
+.ph-status .batt {
+  width: 22px; height: 11px; border: 1px solid rgba(255,255,255,.6);
+  border-radius: 3px; padding: 1.5px; display: flex;
+}
+.ph-status .batt i { flex: 1; background: rgba(255,255,255,.85); border-radius: 1px; }
+
+.ph-screen {
+  position: relative;
+  z-index: 2;
+  height: calc(100% - 34px);
+  display: flex;
+  flex-direction: column;
+  padding: 10px 20px 0;
+  overflow-y: auto;
+}
+
+/* latest writing, tapping opens dump */
+.ph-widget {
+  flex: none;
+  text-align: left;
+  width: 100%;
+  margin: 10px 0 22px;
+  padding: 16px 18px;
+  border: 0;
+  border-radius: 20px;
+  background: rgba(255,255,255,.1);
+  backdrop-filter: blur(14px);
+  color: #fff;
+  font-family: inherit;
+  cursor: pointer;
+}
+.ph-widget .cap {
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.5);
+  margin-bottom: 8px;
+}
+.ph-widget .ttl { font-size: 15px; line-height: 1.35; margin-bottom: 6px; }
+.ph-widget .sub { font-size: 11px; color: rgba(255,255,255,.55); }
+
+.ph-grid {
+  flex: 1;
+  align-content: start;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px 10px;
+}
+.ph-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #fff;
+  font-family: inherit;
+  cursor: pointer;
+}
+.ph-tile .ico {
+  width: 58px;
+  height: 58px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: #f3f0ec;
+  box-shadow: 0 6px 14px rgba(0,0,0,.3);
+  overflow: hidden;
+}
+.ph-tile .ico img, .ph-tile .ico svg { width: 60%; height: 60%; }
+.ph-tile span { font-size: 10.5px; line-height: 1.25; text-align: center; }
+.ph-tile:active .ico { transform: scale(.92); }
+.ph-tile .ico { transition: transform .12s ease; }
+
+.ph-dock {
+  flex: none;
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 18px 0 10px;
+  padding: 12px 10px;
+  border-radius: 26px;
+  background: rgba(255,255,255,.12);
+  backdrop-filter: blur(14px);
+}
+
+.ph-bar {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 34px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+}
+.ph-bar button {
+  width: 128px; height: 5px;
+  border: 0; border-radius: 3px;
+  background: rgba(255,255,255,.6);
+  cursor: pointer;
+}
+
+/* an open app covers the home screen */
+.ph-app {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: #000;
+  animation: phUp .22s ease both;
+}
+@keyframes phUp {
+  from { transform: translateY(14px); opacity: .4; }
+  to   { transform: none; opacity: 1; }
+}
+.ph-appbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #ECECEC;
+  background: #FAFAFA;
+}
+.ph-appbar b { font-size: 13px; font-weight: 600; flex: 1; }
+.ph-appbar button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13px;
+  color: #D96614;
+  cursor: pointer;
+}
+.ph-appbody {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+  contain: paint;
+  padding-bottom: 34px;
+}
+
+/* the web app wears browser chrome instead of the plain bar */
+.ph-urlbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #ECECEC;
+  background: #FAFAFA;
+}
+.ph-urlbar .nav {
+  border: 0;
+  background: none;
+  padding: 0 2px;
+  font-size: 17px;
+  line-height: 1;
+  color: #D96614;
+  font-family: inherit;
+  cursor: pointer;
+}
+.ph-urlbar .nav[disabled] { color: #D4D0CB; cursor: default; }
+.ph-urlbar .url {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 14px;
+  border: 1px solid #E4E4E4;
+  border-radius: 16px;
+  background: #fff;
+  font-size: 12px;
+  color: #6b6660;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.ph-dial {
+  padding: 26px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.ph-dial button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 10px;
+  border: 1px solid #ECECEC;
+  border-radius: 16px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  color: #000;
+  cursor: pointer;
+}
+.ph-dial button:active { background: #FAF7F4; }
+.ph-dial .ico {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: #17120d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ph-app { animation: none; }
+  .ph-tile .ico { transition: none; }
+}

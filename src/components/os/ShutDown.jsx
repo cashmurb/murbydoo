@@ -1,8 +1,13 @@
 import { useEffect, useState } from "react";
 
+/* What you get after Shut Down, or after typing bye in the terminal. The old
+   machines put up a black screen and a line of text, and waited. This does
+   the same, and boots again on any click or key. */
+
 export default function ShutDown({ onBoot }) {
   const [lit, setLit] = useState(false);
 
+  // a beat of pure black first, the way a screen takes a moment to settle
   useEffect(() => {
     const t = setTimeout(() => setLit(true), 450);
     return () => clearTimeout(t);

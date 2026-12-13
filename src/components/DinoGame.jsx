@@ -237,7 +237,6 @@ export default function DinoGame({ avatarData, onScoreSaved }) {
     };
     resize();
     window.addEventListener("resize", resize);
-    // inside a resizable window the box changes without the viewport changing
     let boxObserver;
     if (typeof ResizeObserver !== "undefined") {
       boxObserver = new ResizeObserver(resize);

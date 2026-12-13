@@ -17,8 +17,6 @@ import "../../os/os.css";
 const BAR_H = 46;
 const narrowNow = () => window.innerWidth <= 720;
 
-/* Routes that live inside a site rather than being one. These carry an id, so
-   they cannot be listed in SITES, which matches on a fixed path. */
 const VIEW_ROUTES = [
   { re: /^\/topic\/([^/]+)$/, site: "brain", view: "topic" },
   { re: /^\/notes\/([^/]+)$/, site: "brain", view: "note" },
@@ -37,9 +35,7 @@ export default function Desktop() {
   const location = useLocation();
   const deskRef = useRef(null);
 
-  // which window a deep link should open, worked out once at mount
   const [boot] = useState(() => {
-    // strip the vite base so this still matches if base is ever not "/"
     const base = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
     let path = window.location.pathname;
     if (base && path.startsWith(base)) path = path.slice(base.length);
@@ -115,7 +111,6 @@ export default function Desktop() {
     focus(id);
   }, [cascade, focus]);
 
-  /* Shut Down, and bye in the terminal, both land here. */
   const shutDown = useCallback(() => {
     setMenuOpen(false);
     setWins([]);
@@ -172,15 +167,12 @@ export default function Desktop() {
     else minimise(id);
   }, [wins, focusedId, focus, minimise]);
 
-  // open the browser with a site already in a tab, reusing a blank one
   const browseTo = useCallback((id, view = null, viewId = null) => {
     setTabs((list) => {
       const here = (t) => t.site === id && (t.view || null) === view && (t.id || null) === viewId;
       const found = list.findIndex(here);
       if (found >= 0) { setActiveTab(found); return list; }
 
-      /* Moving about inside the site the tab is already showing is a step in
-         that tab, not a new tab, so the old place goes on its back stack. */
       const cur = list[activeTab];
       if (cur && cur.site === id) {
         return list.map((t, i) => (i === activeTab
@@ -201,8 +193,6 @@ export default function Desktop() {
     open("web");
   }, [open, activeTab]);
 
-  /* Open whatever window a site path belongs to. Returns false if the path is
-     not part of the OS, so the caller can fall back to normal routing. */
   const openRoute = useCallback((href) => {
     const base = (import.meta.env.BASE_URL || "/").replace(/\/$/, "");
     let path = href;
@@ -217,10 +207,6 @@ export default function Desktop() {
     return false;
   }, [browseTo, open]);
 
-  /* Pages inside windows still link to each other with ordinary links. In the
-     OS a link should raise the matching window rather than change the page, so
-     the click is caught here instead of editing every page. Anything the OS
-     does not own, like /portal or an outside link, is left alone. */
   const onLinkClick = useCallback((e) => {
     if (e.defaultPrevented || e.button !== 0) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -231,8 +217,6 @@ export default function Desktop() {
     if (openRoute(href)) e.preventDefault();
   }, [openRoute]);
 
-  /* the desktop takes its colours from the focused window, and the browser
-     from whichever tab is showing */
   const themeSource = (() => {
     if (!focusedId) return NEUTRAL;
     const app = appById(focusedId);
@@ -244,8 +228,6 @@ export default function Desktop() {
     return app;
   })();
 
-  /* keep the address bar honest: the focused window owns the url, and in the
-     browser a topic or a note has a url of its own */
   const activeRoute = (() => {
     const app = appById(focusedId);
     if (app && app.browser) {

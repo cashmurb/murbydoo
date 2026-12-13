@@ -9,17 +9,6 @@ import Dump from "../pages/Dump.jsx";
 import Wips from "../pages/Wips.jsx";
 import World from "../pages/World.jsx";
 
-/* Everything the desktop knows about lives here.
-
-   To put a real page inside a window, import it and set `Component`:
-
-     import About from "../pages/About.jsx";
-     ...
-     { id: "about", ..., Component: About }
-
-   Swap them in one at a time. A page keeps working as a normal route either
-   way, because App.jsx still registers the route for it. */
-
 export const APPS = [
   {
     id: "home", label: "murb.exe", title: "cashmere@blanche — ~ — zsh",
@@ -103,8 +92,6 @@ export const APPS = [
   },
 ];
 
-/* The four long form pages live inside the browser as tabs rather than as
-   desktop icons. Same shape as an app, plus the url shown in the address bar. */
 export const SITES = [
   {
     id: "brain", label: "brain", icon: "brain", url: "murbydoo.com/brain", route: "/brain",

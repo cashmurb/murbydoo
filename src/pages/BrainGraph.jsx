@@ -179,7 +179,6 @@ function NodePanel({ node, onClose }) {
   return null;
 }
 
-// reads the scale the surrounding canvas settled on, so pointer maths lines up
 function ScaledGraph(props) {
   return <GraphCanvas {...props} canvasScale={useCanvasScale()} />;
 }

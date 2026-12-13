@@ -25,9 +25,6 @@ const backStyle = {
   fontFamily: "inherit", cursor: "pointer",
 };
 
-/* `subtopicId` comes as a prop inside the browser, and from the url when the
-   page is reached as a route. `onBack` likewise: in the browser going back is
-   the tab's own history, not a link to somewhere else. */
 export default function NotesPage({ subtopicId: idProp, onBack }) {
   const params = useParams();
   const subtopicId = idProp || params.subtopicId;
@@ -84,9 +81,6 @@ export default function NotesPage({ subtopicId: idProp, onBack }) {
     </>
   );
 
-  /* In a window the page skips the 1440 canvas and uses the window's own
-     width, so 16px type is really 16px. Scaled it lands near 12px, which is
-     too small to read notes in. */
   if (inOS) {
     return (
       <div style={{ position: "absolute", inset: 0, overflow: "auto", background: "#fff" }}>

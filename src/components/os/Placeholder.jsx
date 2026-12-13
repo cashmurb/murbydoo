@@ -1,5 +1,3 @@
-// Stand in for a page that has not been moved into the OS yet. 
-// Replace it by setting `Component` on the app in src/os/apps.jsx to the real page.
 export default function Placeholder({ app }) {
   return (
     <div className="os-body">

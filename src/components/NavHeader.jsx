@@ -70,7 +70,6 @@ export default function NavHeader({ active, onNavClick }) {
   const [hoveredNode, setHoveredNode] = useState(null);
   const [hoveredEdge, setHoveredEdge] = useState(null);
 
-  // inside a window the taskbar is the navigation
   if (inOS) return null;
   if (isMobile) return <MobileNav active={active} />;
 

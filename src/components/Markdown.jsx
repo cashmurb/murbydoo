@@ -1,8 +1,6 @@
 const MUTED = "#B4B4B4";
 const ACCENT = "#D96614";
 
-/* Only these can be a link target. Anything else, such as a javascript: url,
-   is dropped and the link renders as plain text. */
 function safeHref(href) {
   const h = (href || "").trim();
   if (/^https?:\/\//i.test(h)) return h;
@@ -11,7 +9,6 @@ function safeHref(href) {
   return null;
 }
 
-/* inline: images, links, code, bold, italic */
 const INLINE = /!\[([^\]]*)\]\(([^)\s]+)\)|\[([^\]]+)\]\(([^)\s]+)\)|`([^`]+)`|\*\*(.+?)\*\*|\*(.+?)\*/g;
 
 function parseLine(line) {
@@ -70,7 +67,7 @@ export default function Markdown({ text, style = {} }) {
   let bulletBuffer = [];
   let numberBuffer = [];
   let quoteBuffer = [];
-  let codeBuffer = null;   // collecting a fenced block when this is an array
+  let codeBuffer = null;
   let i = 0;
 
   const flushBullets = () => {
@@ -113,13 +110,11 @@ export default function Markdown({ text, style = {} }) {
     }
   };
 
-  // every block kind except the one about to be written
   const flushAll = () => { flushBullets(); flushNumbers(); flushQuote(); };
 
   for (const line of lines) {
     const trimmed = line.trim();
 
-    // a fenced block swallows lines whole, so it is checked before anything else
     if (trimmed.startsWith('```')) {
       if (codeBuffer) {
         elements.push(
@@ -172,7 +167,6 @@ export default function Markdown({ text, style = {} }) {
     i++;
   }
 
-  // a block that ran to the end of the text, and an unclosed fence
   flushAll();
   if (codeBuffer && codeBuffer.length) {
     elements.push(

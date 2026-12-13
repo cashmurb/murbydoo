@@ -9,7 +9,6 @@ import { supabase } from "../lib/supabase.js";
 const ACCENT = "#D96614";
 const MUTED = "#B4B4B4";
 
-/* a row is a post when it has a body, and a link when it has a url */
 const isPost = (a) => !!(a && a.body && a.body.trim());
 
 const showDate = (iso) => iso
@@ -24,7 +23,6 @@ function SubstackMark() {
   );
 }
 
-/* the same arrow the brain pages use, so going back feels the same everywhere */
 function BackLink({ onBack }) {
   return (
     <button onClick={onBack} style={{
@@ -40,8 +38,6 @@ function BackLink({ onBack }) {
     </button>
   );
 }
-
-/* ---------------- reading a post ---------------- */
 
 function PostView({ post, onBack, isMobile, inOS }) {
   const column = (
@@ -60,10 +56,6 @@ function PostView({ post, onBack, isMobile, inOS }) {
     </>
   );
 
-  /* In a window the page skips the 1440 canvas and lays out at the window's
-     own width. Scaled, 16px type lands near 12px on screen, which is too
-     small to read an essay in. The window body clips, so the scroll lives
-     here. */
   if (inOS) {
     return (
       <div style={{ position: "absolute", inset: 0, overflow: "auto", background: "#fff" }}>
@@ -87,8 +79,6 @@ function PostView({ post, onBack, isMobile, inOS }) {
     </ScaleWrap>
   );
 }
-
-/* ---------------- the index ---------------- */
 
 function MobileDump({ articles, onRead }) {
   return (

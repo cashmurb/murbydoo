@@ -14,9 +14,6 @@ export default function ScaleWrap({ children, variant = "fixed" }) {
   const isMobile = useIsMobile();
   const inOS = useInOS();
 
-  /* Outside the OS the canvas scales to the viewport, as it always has.
-     Inside a window it scales to the window instead, so a page keeps its
-     proportions at any window size. */
   useEffect(() => {
     if (isMobile) return;
 
@@ -25,10 +22,6 @@ export default function ScaleWrap({ children, variant = "fixed" }) {
       const el = boxRef.current;
       return el ? { w: el.clientWidth, h: el.clientHeight } : { w: CANVAS_W, h: CANVAS_H };
     };
-    /* In a window we fit the width only. Fitting the height too would shrink
-       the page to match 1024px of canvas that is mostly empty, so the text
-       comes out small with wide bands of white above and below. Fitting the
-       width fills the window and the surplus canvas is simply clipped. */
     const measure = () => {
       const { w, h } = box();
       if (variant !== "fixed") { setScale(Math.min(w / CANVAS_W, 1)); return; }
@@ -38,7 +31,6 @@ export default function ScaleWrap({ children, variant = "fixed" }) {
     measure();
     window.addEventListener("resize", measure);
 
-    // in a window the box changes without the viewport changing
     let boxObserver;
     if (inOS && boxRef.current && typeof ResizeObserver !== "undefined") {
       boxObserver = new ResizeObserver(measure);
@@ -92,7 +84,6 @@ export default function ScaleWrap({ children, variant = "fixed" }) {
     );
   }
 
-  // fixed: one screenful, centred and scaled to whatever box it is given
   return (
     <div
       ref={boxRef}

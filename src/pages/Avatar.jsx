@@ -259,7 +259,6 @@ const DEFAULT_SELECTION = {
 
 function MobileAvatar() {
   const navigate = useNavigate();
-  // inside a window this raises the other window instead of leaving the page
   const osNav = useOSNav();
   const go = (path) => { if (!osNav || !osNav(path)) navigate(path); };
   const [selection, setSelection] = useState(DEFAULT_SELECTION);
@@ -398,7 +397,6 @@ function MobileAvatar() {
 export default function Avatar() {
   const isMobile = useIsMobile();
   const navigate = useNavigate();
-  // inside a window this raises the other window instead of leaving the page
   const osNav = useOSNav();
   const go = (path) => { if (!osNav || !osNav(path)) navigate(path); };
   const [open, setOpen] = useState(false);

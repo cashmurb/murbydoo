@@ -25,8 +25,6 @@ function BackArrow() {
   );
 }
 
-/* `onBack` is given inside the browser, where going back means the tab's own
-   history rather than a link to the graph. */
 export default function TopicPage({ nodeId, onBack }) {
   const isMobile = useIsMobile();
   const inOS = useInOS();
@@ -90,7 +88,6 @@ export default function TopicPage({ nodeId, onBack }) {
     </>
   );
 
-  // in a window the page lays out at the window's own width, see NotesPage
   if (inOS) {
     return (
       <div style={{ position: "absolute", inset: 0, overflow: "auto", background: "#fff" }}>

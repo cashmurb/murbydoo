@@ -55,7 +55,6 @@ export default function Window({
       if (dir.includes("w")) { w = Math.max(MIN_W, s.w - dx); x = s.x + (s.w - w); }
       if (dir.includes("n")) { h = Math.max(MIN_H, s.h - dy); y = s.y + (s.h - h); }
       if (y < 0) { h += y; y = 0; }
-      // keep the whole frame on the desktop so a grip is never stranded
       w = Math.max(MIN_W, Math.min(w, bounds.w - x - 6));
       h = Math.max(MIN_H, Math.min(h, bounds.h - y - 6));
       onGeometry({ x, y, w, h });

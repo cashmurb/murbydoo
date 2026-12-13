@@ -17,10 +17,8 @@ const S = {
   preview: { border: '1px solid #E8E8E8', borderRadius: 8, padding: '16px 18px', background: '#fff', minHeight: 340, maxHeight: 520, overflow: 'auto' },
 };
 
-/* a row is a post when it has a body, and a link when it has a url */
 const isPost = (a) => !!(a.body && a.body.trim());
 
-/* drafts first so unfinished work is in front of you, then newest published */
 const ordered = (rows) => (rows || []).slice().sort((a, b) => {
   if ((a.status === 'draft') !== (b.status === 'draft')) return a.status === 'draft' ? -1 : 1;
   return new Date(b.published_at || 0) - new Date(a.published_at || 0);
@@ -52,7 +50,6 @@ function Pills({ article }) {
   );
 }
 
-/* the markdown body with a preview beside it */
 function BodyEditor({ value, onChange }) {
   const [preview, setPreview] = useState(false);
   return (
@@ -98,7 +95,6 @@ function ArticleCard({ article, onChanged }) {
     if (!error) onChanged();
   };
 
-  // publishing for the first time is also when the post gets its date
   const publish = () => save({
     status: 'published',
     published_at: article.published_at || new Date().toISOString(),
@@ -222,7 +218,7 @@ function NewEntry({ kind, onDone, onCancel }) {
 
 export default function ArticlesTab() {
   const [articles, setArticles] = useState([]);
-  const [adding, setAdding] = useState(null);   // "post", "link", or nothing
+  const [adding, setAdding] = useState(null);
 
   const load = async () => {
     const { data } = await supabase.from('articles').select('*');

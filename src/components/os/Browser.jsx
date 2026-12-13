@@ -4,11 +4,6 @@ import { SITES, siteById } from "../../os/apps.jsx";
 import TopicPage from "../TopicPage.jsx";
 import NotesPage from "../../pages/NotesPage.jsx";
 
-/* A tab is a place, not just a site. `view` says what part of the site is
-   showing: nothing for the site itself, "topic" for one brain topic, "note"
-   for one set of notes, with `id` naming which. `past` and `future` give each
-   tab its own history, so back and forward mean something. */
-
 const blank = () => ({ site: null, view: null, id: null, past: [], future: [] });
 const place = (t) => ({ site: t.site, view: t.view || null, id: t.id || null });
 
@@ -38,7 +33,6 @@ export default function Browser({ tabs, active, onTabs, onActive }) {
     onActive(tabs.length);
   };
 
-  // going somewhere new pushes where you were onto the back stack
   const navTo = (loc) => {
     onTabs(tabs.map((t, i) => (i === active
       ? { ...loc, past: [...(t.past || []), place(t)], future: [] }
@@ -68,8 +62,6 @@ export default function Browser({ tabs, active, onTabs, onActive }) {
   const canBack = !!(current.past || []).length;
   const canForward = !!(current.future || []).length;
 
-  /* A topic or a note is a page like any other, so it gets the same body
-     classes. Both scroll inside themselves, which is why exact can stay on. */
   const isPage = !!(site && (site.Component || current.view));
 
   const body = () => {

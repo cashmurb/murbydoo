@@ -1,20 +1,14 @@
 import { useState, useEffect } from "react";
 import { supabase } from "../lib/supabase.js";
 
-/* Tracks whether the visitor has seen the latest writing, for the dot on the
-   web icon. The mark is kept per browser, so it is a nicety and never
-   something the site depends on. */
-
 const KEY = "murb.posts.seen";
 
 function readSeen() {
   try { return localStorage.getItem(KEY) || ""; } catch { return ""; }
 }
 
-/* Call this when dump is opened. Timestamps are ISO strings, which compare
-   correctly as plain text, so no date parsing is needed. */
 export function markPostsSeen(iso) {
-  try { localStorage.setItem(KEY, iso || new Date().toISOString()); } catch { /* private window */ }
+  try { localStorage.setItem(KEY, iso || new Date().toISOString()); } catch { return; }
 }
 
 export function useUnreadPosts() {

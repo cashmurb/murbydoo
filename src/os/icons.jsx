@@ -1,9 +1,3 @@
-// One flat icon set, drawn in the same line weight as the rest of the site.
-// `on` makes an icon inherit its colour, for use on a coloured title bar.
-//
-// Cashmere's own art takes over wherever there is some. It carries its own
-// colours, so `on` only chooses the light start monogram for the dark bar.
-
 import ArtIcon from "./ArtIcon.jsx";
 import { hasArt } from "./artIcons.js";
 

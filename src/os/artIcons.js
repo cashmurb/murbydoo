@@ -10,12 +10,6 @@ import web from "../assets/icons/web.svg";
 import start from "../assets/icons/start.svg";
 import startLight from "../assets/icons/start-light.svg";
 
-/* Cashmere's own icons, keyed by the same ids apps.jsx uses. Importing them
-   rather than pointing at a public path means Vite rewrites the url for the
-   GitHub Pages base path and gives each file a cache name.
-
-   Anything missing here falls back to the drawn line icon in icons.jsx:
-   the four browser sites brain, dump, wips and world. */
 export const ART = {
   about, avatar, exp, game, guest, readme, socials, term, web,
   start, "start-light": startLight,

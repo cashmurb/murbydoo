@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 
-/* The same commands the site's home terminal already answers. Keeping them in
-   one table makes it easy to keep this and the real terminal in step. */
 const LS_ROWS = [
   ["bio", "murb\u2019s bio"],
   ["who", "who is she"],
@@ -80,7 +78,6 @@ export default function Terminal({ focused, narrow, onOpen, onBrowse, onShutDown
       return push({ kind: "dim", html: "try <b>ls</b>." });
     if (["bye", "goodbye", "exit", "quit", "q"].includes(c)) {
       push({ kind: "out", text: "thanks for stopping by!" });
-      // let the goodbye sit for a moment before the screen goes dark
       setTimeout(() => onShutDown && onShutDown(), 700);
       return;
     }

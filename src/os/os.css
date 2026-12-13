@@ -1,9 +1,3 @@
-/* murbOS chrome.
-
-   A stylesheet rather than inline styles, because the chrome needs :hover,
-   ::after and media queries, which inline styles cannot express. The colour
-   tokens are set per page by Desktop.jsx, so nothing here hardcodes an accent. */
-
 .os {
   --on-accent: #ffffff;
   --ink: #17120d;
@@ -31,7 +25,6 @@
 .os button { font-family: inherit; color: inherit; }
 .os :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ---------- desktop ---------- */
 .os-desk {
   position: absolute;
   inset: 0 0 46px 0;
@@ -58,7 +51,6 @@
   transition: opacity 0.25s ease;
 }
 
-/* ---------- icons ---------- */
 .os-icons {
   position: absolute;
   inset: 14px auto 14px 14px;
@@ -93,7 +85,6 @@
 .os-icon.here { background: rgba(255, 255, 255, 0.3); }
 .os-icon.here span { background: var(--accent); color: var(--on-accent); }
 
-/* ---------- window ---------- */
 .os-win {
   position: absolute;
   display: flex;
@@ -105,7 +96,6 @@
   min-width: 260px;
   overflow: hidden;
 }
-/* display:flex above would otherwise beat the hidden attribute */
 .os-win[hidden] { display: none; }
 .os-title {
   display: flex;
@@ -148,7 +138,6 @@
 .os-tbtn:hover { background: rgba(255, 255, 255, 0.34); }
 .os-tbtn.close:hover { background: #d4452f; border-color: #d4452f; }
 
-/* per page nav, a menu strip under the title bar */
 .os-menubar {
   display: flex;
   gap: 2px;

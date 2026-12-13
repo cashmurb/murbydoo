@@ -237,6 +237,12 @@ export default function DinoGame({ avatarData, onScoreSaved }) {
     };
     resize();
     window.addEventListener("resize", resize);
+    // inside a resizable window the box changes without the viewport changing
+    let boxObserver;
+    if (typeof ResizeObserver !== "undefined") {
+      boxObserver = new ResizeObserver(resize);
+      boxObserver.observe(wrap);
+    }
 
     let last = performance.now();
 
@@ -380,6 +386,7 @@ export default function DinoGame({ avatarData, onScoreSaved }) {
 
     return () => {
       window.removeEventListener("resize", resize);
+      if (boxObserver) boxObserver.disconnect();
       if (frameRef.current) cancelAnimationFrame(frameRef.current);
       stopGameMusic();
     };

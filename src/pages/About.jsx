@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import ScaleWrap from "../components/ScaleWrap.jsx";
 import { useIsMobile } from "../hooks/useIsMobile.js";
+import { useInOS } from "../os/OSContext.js";
 import NavHeader from "../components/NavHeader.jsx";
 import { supabase } from "../lib/supabase.js";
 import aboutMeImageFallback from "../assets/about-me.jpg";
@@ -47,6 +48,7 @@ function MobileAbout({ data }) {
 
 export default function About() {
   const isMobile = useIsMobile();
+  const inOS = useInOS();
   const [data, setData] = useState(null);
 
   useEffect(() => {
@@ -65,12 +67,12 @@ export default function About() {
   return (
     <div style={{
       position: "relative",
-      width: 1440,
+      width: inOS ? "100%" : 1440,
       maxWidth: "100%",
       margin: "0 auto",
-      minHeight: "100vh",
-      paddingTop: 230,
-      paddingBottom: 120,
+      minHeight: inOS ? 0 : "100vh",
+      paddingTop: inOS ? 28 : 230,
+      paddingBottom: inOS ? 40 : 120,
       boxSizing: "border-box",
     }}>
       <NavHeader />

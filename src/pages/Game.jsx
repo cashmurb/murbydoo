@@ -4,6 +4,7 @@ import NavHeader from "../components/NavHeader.jsx";
 import DinoGame from "../components/DinoGame.jsx";
 import AvatarFigure from "../components/AvatarFigure.jsx";
 import { useIsMobile } from "../hooks/useIsMobile.js";
+import { useInOS } from "../os/OSContext.js";
 import { fetchTopScores, getVisitorId, readAvatar, readName } from "../lib/scores.js";
 
 const ACCENT = "#D96614";
@@ -97,6 +98,7 @@ function Scoreboard({ rows, visitorId }) {
 
 export default function Game() {
   const isMobile = useIsMobile();
+  const inOS = useInOS();
   const [avatarData] = useState(readAvatar);
   const [characterName] = useState(readName);
   const [rows, setRows] = useState([]);
@@ -111,10 +113,10 @@ export default function Game() {
   return (
     <div style={{
       position: "relative",
-      width: 1440,
+      width: inOS ? "100%" : 1440,
       maxWidth: "100%",
       margin: "0 auto",
-      minHeight: "100vh",
+      minHeight: inOS ? 0 : "100vh",
       background: "#fff",
       fontFamily: "Kode Mono, monospace",
     }}>
@@ -123,7 +125,7 @@ export default function Game() {
       <div style={{
         maxWidth: 900,
         margin: "0 auto",
-        padding: isMobile ? "120px 16px 72px" : "170px 40px 100px",
+        padding: inOS ? "20px 24px 32px" : isMobile ? "120px 16px 72px" : "170px 40px 100px",
       }}>
         <div style={{ marginBottom: 10 }}>
           <h1 style={{ fontSize: isMobile ? 28 : 40, fontWeight: 400, margin: 0, marginBottom: 8 }}>she a runner, she a track star</h1>

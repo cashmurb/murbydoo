@@ -1,6 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
 import ScaleWrap from "../components/ScaleWrap.jsx";
+import { useCanvasScale } from "../os/ScaleContext.js";
 import NavHeader from "../components/NavHeader.jsx";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 import { supabase } from "../lib/supabase.js";
@@ -176,6 +177,11 @@ function NodePanel({ node, onClose }) {
   );
 
   return null;
+}
+
+// reads the scale the surrounding canvas settled on, so pointer maths lines up
+function ScaledGraph(props) {
+  return <GraphCanvas {...props} canvasScale={useCanvasScale()} />;
 }
 
 function GraphCanvas({ nodes, links, selectedNode, onSelectNode, containerStyle, canvasScale }) {
@@ -774,7 +780,6 @@ export default function Brain() {
   const [nodes, setNodes] = useState([]);
   const [links, setLinks] = useState([]);
   const [selected, setSelected] = useState(null);
-  const [canvasScale, setCanvasScale] = useState(1);
   const [ready, setReady] = useState(false);
   const loadedRef = useRef({ nodes: false, links: false });
 
@@ -791,13 +796,6 @@ export default function Brain() {
     });
   }, []);
 
-  useEffect(() => {
-    const update = () => setCanvasScale(Math.min(window.innerWidth / 1440, window.innerHeight / 1024));
-    update();
-    window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
-  }, []);
-
   if (!ready) return null;
   if (isMobile) return <ScaleWrap><MobileBrain nodes={nodes} /></ScaleWrap>;
 
@@ -805,12 +803,11 @@ export default function Brain() {
     <ScaleWrap variant="fixed">
       <NavHeader active="brain" />
 
-      <GraphCanvas
+      <ScaledGraph
         nodes={nodes}
         links={links}
         selectedNode={selected}
         onSelectNode={n => setSelected(prev => n && prev?.id !== n.id ? n : null)}
-        canvasScale={canvasScale}
         containerStyle={{
           left: 20,
           top: 110,

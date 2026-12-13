@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import ScaleWrap from "../components/ScaleWrap.jsx";
 import NavHeader from "../components/NavHeader.jsx";
+import { useOSNav } from "../os/OSNav.js";
 import AvatarFigure from "../components/AvatarFigure.jsx";
 import { useIsMobile } from "../hooks/useIsMobile.js";
 import { saveCharacterName } from "../lib/scores.js";
@@ -258,6 +259,9 @@ const DEFAULT_SELECTION = {
 
 function MobileAvatar() {
   const navigate = useNavigate();
+  // inside a window this raises the other window instead of leaving the page
+  const osNav = useOSNav();
+  const go = (path) => { if (!osNav || !osNav(path)) navigate(path); };
   const [selection, setSelection] = useState(DEFAULT_SELECTION);
   const [message, setMessage] = useState("");
   const [name, setName] = useState("");
@@ -375,11 +379,11 @@ function MobileAvatar() {
             <div style={{ fontSize: 18, marginBottom: 12 }}>avatar activated!</div>
             <p style={{ fontSize: 13, color: MUTED, marginBottom: 24 }}>Tap to jump. Your best run goes on the scoreboard.</p>
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              <button onClick={() => navigate("/game")}
+              <button onClick={() => go("/game")}
                 style={{ padding: "12px 20px", background: ACCENT, color: "#fff", border: "none", borderRadius: 8, fontSize: 14, fontFamily: "Kode Mono, monospace", cursor: "pointer" }}>
                 play the game →
               </button>
-              <button onClick={() => navigate("/guestbook")}
+              <button onClick={() => go("/guestbook")}
                 style={{ padding: "12px 20px", background: "none", border: "1px solid #E0E0E0", borderRadius: 8, fontSize: 14, fontFamily: "Kode Mono, monospace", cursor: "pointer" }}>
                 view guestbook
               </button>
@@ -394,6 +398,9 @@ function MobileAvatar() {
 export default function Avatar() {
   const isMobile = useIsMobile();
   const navigate = useNavigate();
+  // inside a window this raises the other window instead of leaving the page
+  const osNav = useOSNav();
+  const go = (path) => { if (!osNav || !osNav(path)) navigate(path); };
   const [open, setOpen] = useState(false);
   const [everOpened, setEverOpened] = useState(false);
   const [tab, setTab] = useState("head");
@@ -723,11 +730,11 @@ export default function Avatar() {
             Your message shows on your guestbook card.
           </p>
           <div style={{ display: "flex", gap: 16, justifyContent: "center" }}>
-            <button onClick={() => navigate("/game")}
+            <button onClick={() => go("/game")}
               style={{ padding: "12px 32px", background: ACCENT, color: "#fff", border: "none", borderRadius: 8, fontSize: 14, fontFamily: "Kode Mono, monospace", cursor: "pointer" }}>
               play the game →
             </button>
-            <button onClick={() => navigate("/guestbook")}
+            <button onClick={() => go("/guestbook")}
               style={{ padding: "12px 32px", background: "none", border: "1px solid #E0E0E0", borderRadius: 8, fontSize: 14, fontFamily: "Kode Mono, monospace", cursor: "pointer" }}>
               view guestbook
             </button>

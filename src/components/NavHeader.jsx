@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useIsMobile } from "../hooks/useIsMobile.js";
+import { useInOS } from "../os/OSContext.js";
 
 const EDGES = {
   brainWips:  { nodes: ["brain","wips"],  x1:45,  y1:45.56, x2:98,  y2:20 },
@@ -65,9 +66,12 @@ function MobileNav({ active }) {
 
 export default function NavHeader({ active, onNavClick }) {
   const isMobile = useIsMobile();
+  const inOS = useInOS();
   const [hoveredNode, setHoveredNode] = useState(null);
   const [hoveredEdge, setHoveredEdge] = useState(null);
 
+  // inside a window the taskbar is the navigation
+  if (inOS) return null;
   if (isMobile) return <MobileNav active={active} />;
 
   const navColor = { brain: "#000000", dump: "#000000", wips: "#000000", world: "#000000" };

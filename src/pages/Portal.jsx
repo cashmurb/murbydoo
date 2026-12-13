@@ -11,6 +11,7 @@ import WipsTab from '../components/portal/WipsTab.jsx';
 import SocialsTab from '../components/portal/SocialsTab.jsx';
 import ExperienceTab from '../components/portal/ExperienceTab.jsx';
 import GuestbookTab from '../components/portal/GuestbookTab.jsx';
+import NowPlayingTab from '../components/portal/NowPlayingTab.jsx';
 
 const TABS = [
   { id: 'about',      label: 'About' },
@@ -24,6 +25,7 @@ const TABS = [
   { id: 'anime',      label: 'Anime' },
   { id: 'books',      label: 'Books' },
   { id: 'music',      label: 'Music' },
+  { id: 'nowplaying', label: 'Now playing' },
   { id: 'hobbies',    label: 'Hobbies' },
   { id: 'guestbook', label: 'Guestbook' }
 ];
@@ -99,6 +101,7 @@ function TabContent({ tab }) {
     case 'books':      return <MediaTab category='books'   title='Books' />;
     case 'music':      return <MediaTab category='music'   title='Music' />;
     case 'hobbies':    return <MediaTab category='hobbies' title='Hobbies' />;
+    case 'nowplaying': return <NowPlayingTab />;
     case 'guestbook': return <GuestbookTab />;
     default:           return null;
   }

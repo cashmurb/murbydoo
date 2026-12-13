@@ -1,0 +1,153 @@
+/* The record player. A disc that turns while something is playing, with the
+   track beside it. */
+
+.rec {
+  flex: none;
+  padding: 16px;
+  border-radius: 18px;
+  background: #1b1b1d;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .3);
+}
+
+.rec .main { display: flex; gap: 14px; align-items: center; }
+
+.rec .disc {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  flex: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background: repeating-radial-gradient(circle at 50% 50%, #2a2a2d 0 2px, #202023 2px 4px);
+  box-shadow: inset 0 0 0 1px #333, 0 2px 8px rgba(0, 0, 0, .5);
+}
+.rec .disc.spin { animation: recSpin 4.5s linear infinite; }
+@keyframes recSpin { to { transform: rotate(360deg); } }
+
+.rec .disc .label {
+  position: absolute;
+  inset: 29px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--accent, #D96614);
+  box-shadow: inset 0 0 0 5px rgba(0, 0, 0, .18);
+}
+.rec .disc .label img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* the spindle hole, which stays put while the disc turns */
+.rec .disc .pin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: #1b1b1d;
+  z-index: 2;
+}
+
+.rec .meta { flex: 1; min-width: 0; }
+.rec .t {
+  font-size: 14px;
+  line-height: 1.3;
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rec .a {
+  font-size: 11px;
+  color: #9a938c;
+  margin-bottom: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rec .bar {
+  position: relative;
+  height: 2px;
+  border-radius: 2px;
+  background: #3a3a3d;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+.rec .bar.still { cursor: default; }
+.rec .bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent, #D96614); border-radius: 2px; }
+.rec .bar u {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: var(--accent, #D96614);
+}
+
+.rec .ctl { display: flex; align-items: center; gap: 14px; }
+.rec .ctl button {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #cfc8c1;
+  font-size: 12px;
+  letter-spacing: -2px;
+  line-height: 1;
+  cursor: pointer;
+}
+.rec .ctl button:hover { color: #fff; }
+.rec .ctl .go {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent, #D96614);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.rec .ctl .go .play {
+  width: 0; height: 0;
+  margin-left: 2px;
+  border-left: 8px solid #1b1b1d;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+.rec .ctl .go .pause {
+  width: 8px; height: 10px;
+  border-left: 3px solid #1b1b1d;
+  border-right: 3px solid #1b1b1d;
+}
+
+.rec .under {
+  margin-top: 10px;
+  font-size: 10px;
+  color: #7d756c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rec-frame {
+  width: 100%;
+  height: 92px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 10px;
+  display: block;
+  background: #fff;
+}
+
+/* sitting on the desktop rather than inside a window */
+.rec-gadget {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 268px;
+  z-index: 3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rec .disc.spin { animation: none; }
+}

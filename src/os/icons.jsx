@@ -16,6 +16,7 @@ const PATHS = {
   game: <><path d="M12 4.5v15" /><path d="M12 8.4h-3a2 2 0 0 1-2-2V5" /><path d="M12 12.2h3a2 2 0 0 0 2-2V8.6" /><path d="M8.6 19.5h6.8" /></>,
   readme: <><path d="M6 2.8h8l4.2 4.2v14.2H6Z" /><path d="M14 2.8V7h4.2" /><path d="M9 12h6M9 15.4h6M9 18.6h3.6" /></>,
   start: <><rect x="3.6" y="3.6" width="7.4" height="7.4" rx="1.2" /><rect x="13" y="3.6" width="7.4" height="7.4" rx="1.2" /><rect x="3.6" y="13" width="7.4" height="7.4" rx="1.2" /><rect x="13" y="13" width="7.4" height="7.4" rx="1.2" /></>,
+  note: <><path d="M9 18V5.4l10-2v12.2" /><ellipse cx="6.6" cy="18" rx="2.6" ry="2.2" /><ellipse cx="16.6" cy="15.6" rx="2.6" ry="2.2" /></>,
   power: <><path d="M12 3v9" /><path d="M6.6 6.6a8 8 0 1 0 10.8 0" /></>,
 };
 

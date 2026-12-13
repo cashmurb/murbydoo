@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import Icon from "../../os/icons.jsx";
 import { APPS } from "../../os/apps.jsx";
 import { useUnreadPosts } from "../../os/newPosts.js";
+import RecordPlayer from "../player/RecordPlayer.jsx";
 
-// put a file here to use a picture behind the icons
 export const WALLPAPER = null;
 
 const DOCK = ["home", "web", "guest", "game"];
@@ -57,6 +57,8 @@ export default function PhoneHome({ onOpen, onDump }) {
             </div>
           </button>
         )}
+
+        <RecordPlayer />
 
         <div className="ph-grid">
           {rest.map((a) => <Tile key={a.id} app={a} onOpen={onOpen} />)}

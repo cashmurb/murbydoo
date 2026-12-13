@@ -496,3 +496,5 @@
 @media (prefers-reduced-motion: reduce) {
   .os *, .os *::after { animation: none !important; transition: none !important; }
 }
+.os-skin.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.os-skin[aria-label="Now playing"] { display: grid; place-items: center; padding: 3px 7px; }

@@ -9,7 +9,6 @@
   user-select: none;
 }
 
-/* drop a png in PhoneHome to use a picture instead */
 .ph-wall {
   position: absolute;
   inset: 0;
@@ -46,7 +45,6 @@
   overflow-y: auto;
 }
 
-/* latest writing, tapping opens dump */
 .ph-widget {
   flex: none;
   text-align: left;
@@ -72,7 +70,8 @@
 .ph-widget .sub { font-size: 11px; color: rgba(255,255,255,.55); }
 
 .ph-grid {
-  flex: 1;
+  flex: 1 0 auto;
+  padding-bottom: 12px;
   align-content: start;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -134,7 +133,6 @@
   cursor: pointer;
 }
 
-/* an open app covers the home screen */
 .ph-app {
   position: absolute;
   inset: 0;
@@ -177,7 +175,6 @@
   padding-bottom: 34px;
 }
 
-/* the web app wears browser chrome instead of the plain bar */
 .ph-urlbar {
   flex: none;
   display: flex;
@@ -246,3 +243,5 @@
   .ph-app { animation: none; }
   .ph-tile .ico { transition: none; }
 }
+
+.ph-screen .rec { margin: 0 0 20px; }

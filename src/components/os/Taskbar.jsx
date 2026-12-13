@@ -5,6 +5,7 @@ import { appById } from "../../os/apps.jsx";
 export default function Taskbar({
   windows, focusedId, skin,
   onStart, onTask, onSkin,
+  gadget, onGadget,
 }) {
   const [now, setNow] = useState(() => new Date());
 
@@ -42,6 +43,16 @@ export default function Taskbar({
         <button className="os-skin" type="button" onClick={onSkin}>
           skin: {skin === "luna" ? "luna" : "murb"}
         </button>
+        <button
+          className={"os-skin" + (gadget ? " on" : "")}
+          type="button"
+          onClick={onGadget}
+          aria-label="Now playing"
+          title="Now playing"
+        >
+          <Icon name="note" size={14} on />
+        </button>
+
         <span className="os-clock">
           {now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
         </span>
